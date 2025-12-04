@@ -4,3 +4,4 @@ With only 12 problems in this years set my goal is to do each in a different lan
 ## Languages Used So Far
 - F#
 - Go
+- Elixir
