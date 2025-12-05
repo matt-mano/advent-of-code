@@ -5,3 +5,4 @@ With only 12 problems in this years set my goal is to do each in a different lan
 - F#
 - Go
 - Elixir
+- Kotlin
