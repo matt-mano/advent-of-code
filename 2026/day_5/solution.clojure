@@ -1,0 +1,35 @@
+;; Could build these dynamically by parsing the input
+(defn db2 [input] (int (/ input 2)))
+(defn zeroToOne[input] (Integer/parseInt (clojure.string/replace (str input) "0" "1")))
+(defn oneToNine[input] (Integer/parseInt (clojure.string/replace (str input) "1" "9")))
+(defn backspace[input] (if (> input 9) (Integer/parseInt (apply str (drop-last 1 (str input)))) 0))
+(defn timesFive[input] (* 5 input))
+(defn timesEight[input] (* 8 input))
+(defn two[input] (+ 2 (* 10 input)))
+(defn nine[input] (+ 9 (* 10 input)))
+(defn octal[input] (Integer/parseInt (format "%o" input)))  ;This is totally chaeating right?
+
+(def ops [db2 zeroToOne oneToNine backspace timesFive timesEight two nine octal])
+(def do-all  (apply juxt ops))
+(defn sum [coll] (reduce + coll))
+(require '[clojure.set :as set])
+(defn new-nums [first second] (set/difference (set/union first second) first))
+(defn four-digits [input] (set(filter (fn [i] (< i 10000)) input)))
+
+(def round0 #{0})
+(def round1 (set (apply concat (mapv do-all round0))))
+(def round2 (set (concat round1 (apply concat (mapv do-all (new-nums round0 round1))))))
+(def round3 (set (concat round2 (apply concat (mapv do-all (new-nums round1 round2))))))
+(print "For 3 rounds of presses, sum is: ")
+(println (sum round3))
+
+
+(defn process-new-options [new-options collector]
+  (let [new-collector   (set (four-digits(concat collector (apply concat (mapv do-all new-options)))))
+        new-new-options (new-nums collector new-collector)]
+    (if (> (count new-new-options) 0)
+      (process-new-options new-new-options new-collector)
+      collector)))
+
+(print "For any number of presses, sum is: ")
+(println (sum (process-new-options #{0} #{})))
