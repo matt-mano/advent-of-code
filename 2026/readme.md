@@ -5,3 +5,4 @@ Another round of the use 12 languages challenge
 - F#
 - C
 - Dart
+- Scala
