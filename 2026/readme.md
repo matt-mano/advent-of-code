@@ -6,3 +6,5 @@ Another round of the use 12 languages challenge
 - C
 - Dart
 - Scala
+- Clojure
+- Go
