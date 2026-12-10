@@ -9,3 +9,4 @@ Another round of the use 12 languages challenge
 - Clojure
 - Go
 - Elixir
+- Python
