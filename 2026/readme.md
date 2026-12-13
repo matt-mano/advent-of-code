@@ -11,3 +11,4 @@ Another round of the use 12 languages challenge
 - Elixir
 - Python
 - C#
+- Typescript
