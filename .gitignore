@@ -5,3 +5,5 @@
 *.out
 .bsp
 .scala-build
+bin
+obj
